@@ -93,9 +93,9 @@ namespace Practice_Linq___Task
 
             var selectedGames = games
                 .Where(g => g.Home_team == "France"
-                    && !g.Neutral
-                    && g.Date.Year == 2021
-                    && g.Home_score == g.Away_score);
+                            && g.Country == "France"
+                            && g.Date.Year == 2021
+                            && g.Home_score == g.Away_score);
 
 
             // Результат
@@ -112,13 +112,19 @@ namespace Practice_Linq___Task
         {
             //Query 4: Вивести всі матчі збірної Германії з 2018 року по 2020 рік (включно), в яких вона на виїзді програла.
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = games
+                .Where(g => g.Date.Year >= 2018 && g.Date.Year <= 2020
+                            && g.Country != "Germany"
+                            && ((g.Home_team == "Germany" && g.Home_score < g.Away_score)
+                                || (g.Away_team == "Germany" && g.Away_score < g.Home_score)));
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 4 ========================");
 
             //foreach
+            foreach (FootballGame g in selectedGames)
+                PrintGame(g);
 
         }
 
