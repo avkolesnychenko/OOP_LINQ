@@ -6,7 +6,7 @@ namespace Practice_Linq___Task
     {
         static void Main(string[] args)
         {
-            string path = @"../data/results_2010.json";
+            string path = @"../../../../data/results_2010.json";
 
             List<FootballGame> games = ReadFromFileJson(path);
 
@@ -34,7 +34,7 @@ namespace Practice_Linq___Task
         static List<FootballGame> ReadFromFileJson(string path)
         {
 
-            var reader = new StreamReader("C:\\Users\\Asus\\Desktop\\Учеба\\2 курс 1 семестр\\ООП\\linq\\Practice_Linq-Task-master\\data\\results_2010.json");
+            var reader = new StreamReader(path);
             string jsondata = reader.ReadToEnd();
 
             List<FootballGame> games = JsonConvert.DeserializeObject<List<FootballGame>>(jsondata);
@@ -44,20 +44,25 @@ namespace Practice_Linq___Task
 
         }
 
+        static void PrintGame(FootballGame g)
+        {
+            Console.WriteLine($"{g.Date:yyyy-MM-dd} | {g.Home_team} {g.Home_score}:{g.Away_score} {g.Away_team} | {g.Tournament} | {g.City}, {g.Country}");
+        }
 
         // Запит 1
         static void Query1(List<FootballGame> games)
         {
             //Query 1: Вивести всі матчі, які відбулися в Україні у 2012 році.
 
-            var selectedGames = games;
+            var selectedGames = games.Where(g => g.Country == "Ukraine" && g.Date.Year == 2012).ToList();
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 1 ========================");
 
             //foreach
-
+            foreach (var game in selectedGames)
+                PrintGame(game);
 
         }
 
